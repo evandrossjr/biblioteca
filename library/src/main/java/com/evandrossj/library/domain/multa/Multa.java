@@ -1,10 +1,7 @@
 package com.evandrossj.library.domain.multa;
 
 import com.evandrossj.library.domain.emprestimoLivro.EmprestimoLivro;
-import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.ToString;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
