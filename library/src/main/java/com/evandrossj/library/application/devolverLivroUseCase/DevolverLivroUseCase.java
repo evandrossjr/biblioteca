@@ -27,7 +27,7 @@ public class DevolverLivroUseCase {
         this.multaRepository = multaRepository;
     }
 
-    public DevolverLivroUseCaseOutputDto execcutar (DevolverLivroUseCaseInputDto input) {
+    public DevolverLivroOutputDto executar (DevolverLivroInputDto input) {
 
         try {
 
@@ -44,7 +44,7 @@ public class DevolverLivroUseCase {
                         emprestimoLivro,
                         valorMulta
                 );
-                multaRepository.salvar(multa);
+                multaRepository.salvarMulta(multa);
                 menssagemMulta = "Multa de R$ " + valorMulta + " gerada. Dias em atraso: " + diasAtrasado;
 
             }
@@ -58,7 +58,7 @@ public class DevolverLivroUseCase {
             emprestimoLivro.devolverLivro();
             emprestimoLivroRepository.atualizarEmprestimoLivro(emprestimoLivro);
 
-            return new DevolverLivroUseCaseOutputDto(
+            return new DevolverLivroOutputDto(
                     emprestimoLivro.getId().value().toString(),
                     emprestimoLivro.getDataDevolucao(),
                     emprestimoLivro.getStatus().toString(),

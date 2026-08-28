@@ -1,13 +1,13 @@
 package com.evandrossj.library.application.devolverLivroUseCase;
 
-public class DevolverLivroUseCaseInputDto {
+public class DevolverLivroInputDto {
 
     private String emprestimoLivroId;
 
-    public DevolverLivroUseCaseInputDto() {
+    public DevolverLivroInputDto() {
     }
 
-    public DevolverLivroUseCaseInputDto(String emprestimoLivroId) {
+    public DevolverLivroInputDto(String emprestimoLivroId) {
         this.emprestimoLivroId = emprestimoLivroId;
     }
 

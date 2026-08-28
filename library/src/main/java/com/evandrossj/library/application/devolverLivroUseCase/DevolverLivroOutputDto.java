@@ -2,14 +2,14 @@ package com.evandrossj.library.application.devolverLivroUseCase;
 
 import java.time.LocalDate;
 
-public class DevolverLivroUseCaseOutputDto {
+public class DevolverLivroOutputDto {
 
     private String EmprestimolivroId;
     private LocalDate dataDevolucao;
     private String status;
     private String menssagemMulta;
 
-    public DevolverLivroUseCaseOutputDto(String emprestimolivroId, LocalDate dataDevolucao, String status, String menssagemMulta) {
+    public DevolverLivroOutputDto(String emprestimolivroId, LocalDate dataDevolucao, String status, String menssagemMulta) {
         EmprestimolivroId = emprestimolivroId;
         this.dataDevolucao = dataDevolucao;
         this.status = status;
