@@ -1,14 +1,13 @@
 package com.evandrossj.library.domain.multa;
 
-import com.evandrossj.library.domain.usuario.Usuario;
+import com.evandrossj.library.domain.usuario.UsuarioId;
 
-import java.lang.module.FindException;
 import java.util.List;
 import java.util.Optional;
 
 public interface IMultaRepository {
 
-    Optional<Multa> MultaById(Multa id);
-    void salvar(Multa multa);
-    List<Multa> encontrarMultaPeloIdUsuario(Usuario id);
+    Optional<Multa> MultaById(MultaId multaId);
+    void salvarMulta(Multa multa);
+    List<Multa> encontrarMultaPeloIdUsuario(UsuarioId usuarioId);
 }

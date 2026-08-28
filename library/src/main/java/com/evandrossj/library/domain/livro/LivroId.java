@@ -1,6 +1,5 @@
 package com.evandrossj.library.domain.livro;
 
-import com.evandrossj.library.domain.multa.MultaId;
 
 import java.util.UUID;
 
