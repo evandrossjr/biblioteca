@@ -1,30 +1,44 @@
 # Estrutura do Projeto
 
 ```text
-src/main/java
-│
-├── domain
-│   └── model
-│       ├── Book.java
-│       ├── User.java
-│       └── BookLoan.java
-│
-├── application
-│   ├── ports
-│   │   └── BookRepository.java
+ssrc/
+├── main/
+│   ├── java/
+│   │   └── com/
+│   │       └── evandrossj/
+│   │           └── library/
+│   │               │
+│   │               ├── application/
+│   │               │   ├── calcularMultaUsecase/
+│   │               │   ├── devolverLivroUseCase/
+│   │               │   ├── emprestarLivroUseCase/
+│   │               │   │   ├── EmprestarLivroInputDto.java
+│   │               │   │   ├── EmprestarLivroOutputDto.java
+│   │               │   │   └── EmprestarLivroUseCase.java
+│   │               │   └── renovarEmprestimoLivroUseCase/
+│   │               │
+│   │               ├── domain/
+│   │               │   ├── emprestimoLivro/
+│   │               │   │   ├── EmprestimoLivro.java
+│   │               │   │   ├── EmprestimoLivroId.java
+│   │               │   │   ├── EmprestimoLivroStatus.java
+│   │               │   │   └── IEmprestimoLivroRepository.java
+│   │               │   ├── livro/
+│   │               │   ├── multa/
+│   │               │   └── usuario/
+│   │               │
+│   │               ├── infrastructure/
+│   │               │   └── persistence/
+│   │               │       ├── EmprestimoLivroRepositorySQL.java
+│   │               │       ├── LivroRepositorySQL.java
+│   │               │       ├── MultaRepositorySQL.java
+│   │               │       └── UsuarioRepositorySQL.java
+│   │               │
+│   │               ├── presentation/
+│   │               │   └── LivroController.java
+│   │               │
+│   │               └── LibraryApplication.java
 │   │
-│   └── usecases
-│       └── LendBookUseCase.java
+│   └── resources/
 │
-├── infrastructure
-│   └── persistence
-│       ├── BookRepositoryImpl.java
-│       ├── BookEntity.java
-│       ├── BookMapper.java
-│       └── JpaBookRepository.java
-│
-├── presentation
-│   └── controller
-│       └── BookController.java
-│
-└── LibraryApplication.java
+└── test/
