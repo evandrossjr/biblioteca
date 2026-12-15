@@ -20,7 +20,9 @@ public class EmprestarLivroUseCase {
     private final IUsuarioRepository usuarioRepository;
     private final IEmprestimoLivroRepository emprestimoLivroRepository;
 
-    public EmprestarLivroUseCase(ILivroRepository livroRepository, IUsuarioRepository usuarioRepository, IEmprestimoLivroRepository emprestimoLivroRepository) {
+    public EmprestarLivroUseCase(ILivroRepository livroRepository,
+                                 IUsuarioRepository usuarioRepository,
+                                 IEmprestimoLivroRepository emprestimoLivroRepository) {
         this.livroRepository = livroRepository;
         this.usuarioRepository = usuarioRepository;
         this.emprestimoLivroRepository = emprestimoLivroRepository;

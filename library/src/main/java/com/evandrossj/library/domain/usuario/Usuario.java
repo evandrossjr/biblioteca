@@ -1,7 +1,5 @@
+
 package com.evandrossj.library.domain.usuario;
-
-
-import com.evandrossj.library.domain.multa.MultaId;
 
 public class Usuario {
 
@@ -36,3 +34,6 @@ public class Usuario {
         return ativo;
     }
 }
+
+
+

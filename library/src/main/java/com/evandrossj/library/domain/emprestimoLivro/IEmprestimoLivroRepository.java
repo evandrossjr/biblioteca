@@ -11,4 +11,5 @@ public interface IEmprestimoLivroRepository {
     void salvarEmprestimoLivro(EmprestimoLivro emprestimoLivro);
     void atualizarEmprestimoLivro(EmprestimoLivro emprestimoLivro);
     List<EmprestimoLivro> listarEmprestimosLivrosUsuarioId(UsuarioId usuarioId);
+    List<EmprestimoLivro> listarTodosEmprestimosLivros();
 }

@@ -4,17 +4,20 @@ import com.evandrossj.library.domain.multa.IMultaRepository;
 import com.evandrossj.library.domain.multa.Multa;
 import com.evandrossj.library.domain.multa.MultaId;
 import com.evandrossj.library.domain.usuario.UsuarioId;
+import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
+@Repository
 public class MultaRepositorySQL implements IMultaRepository {
 
 
-    private static final Map<String, Multa> database = new HashMap<>();
+    private static final Map<String, Multa> database = new ConcurrentHashMap<>();
 
 
     @Override

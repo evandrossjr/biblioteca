@@ -9,15 +9,17 @@ import com.evandrossj.library.application.devolverLivroUseCase.DevolverLivroOutp
 import com.evandrossj.library.application.empresetarLivroUseCase.EmprestarLivroInputDto;
 import com.evandrossj.library.application.empresetarLivroUseCase.EmprestarLivroOutputDto;
 import com.evandrossj.library.application.empresetarLivroUseCase.EmprestarLivroUseCase;
+import com.evandrossj.library.application.listarLivrosUseCase.ListarLivroOutputDTO;
+import com.evandrossj.library.application.listarLivrosUseCase.ListarLivrosUseCase;
+import com.evandrossj.library.application.listarUsuariosUseCase.ListarUsuariosOutputDTO;
 import com.evandrossj.library.application.renovarEmprestimoLivroUseCase.RenovarEmprestimoLivroInputDto;
 import com.evandrossj.library.application.renovarEmprestimoLivroUseCase.RenovarEmprestimoLivroOutputDto;
 import com.evandrossj.library.application.renovarEmprestimoLivroUseCase.RenovarEmprestimoLivroUseCase;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RestController
@@ -28,15 +30,19 @@ public class LivroController {
     private final DevolverLivroUseCase devolverLivroUseCase;
     private final RenovarEmprestimoLivroUseCase renovarEmprestimoLivroUseCase;
     private final CalcularMultaUseCase calcularMultaUseCase;
+    private final ListarLivrosUseCase listarLivrosUseCase;
 
     public LivroController(EmprestarLivroUseCase emprestarLivroUseCase,
                            DevolverLivroUseCase devolverLivroUseCase,
                            RenovarEmprestimoLivroUseCase renovarEmprestimoLivroUseCase,
-                           CalcularMultaUseCase calcularMultaUseCase) {
+                           CalcularMultaUseCase calcularMultaUseCase,
+                           ListarLivrosUseCase listarLivrosUseCase
+    ) {
         this.emprestarLivroUseCase = emprestarLivroUseCase;
         this.devolverLivroUseCase = devolverLivroUseCase;
         this.renovarEmprestimoLivroUseCase = renovarEmprestimoLivroUseCase;
         this.calcularMultaUseCase = calcularMultaUseCase;
+        this.listarLivrosUseCase = listarLivrosUseCase;
     }
 
 
@@ -83,5 +89,10 @@ public class LivroController {
         } catch (RuntimeException e){
             return ResponseEntity.badRequest().build();
         }
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ListarLivroOutputDTO>> listar(){
+        return ResponseEntity.ok(listarLivrosUseCase.executar());
     }
 }

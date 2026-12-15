@@ -45,7 +45,7 @@ public class CalcularMultaUseCase {
                     valorMulta
             );
 
-            multaRepository.salvar(multa);
+            multaRepository.salvarMulta(multa);
 
             return new CalcularMultaOutputDto(
                     multa.getId().value().toString(),

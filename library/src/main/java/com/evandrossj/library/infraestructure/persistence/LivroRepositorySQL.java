@@ -11,11 +11,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Repository
 public class LivroRepositorySQL implements ILivroRepository {
 
-    private static final Map<String, Livro> database = new HashMap<>();
+    private static final Map<String, Livro> database = new ConcurrentHashMap<>();
 
     @Override
     public Optional<Livro> encontrarLivroPeloId(LivroId id) {

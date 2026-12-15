@@ -3,13 +3,12 @@ package com.evandrossj.library.domain.emprestimoLivro;
 import com.evandrossj.library.domain.livro.Livro;
 import com.evandrossj.library.domain.usuario.Usuario;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.ToString;
 
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-//library/domain/model/BookLoan.java
 
 public class EmprestimoLivro
 {
@@ -26,13 +25,19 @@ public class EmprestimoLivro
     private Integer quantidadeRenovacoes;
     private static final Integer DIAS_DE_EMPRESTIMO = 14;
     private static final Integer MAXIMO_RENOVACAO = 3;
+    private static final BigDecimal MULTA_DIARIA = new BigDecimal("5.00");
+
 
     public EmprestimoLivro(EmprestimoLivroId id, Livro livro, Usuario usuario) {
+        this(id, livro, usuario, LocalDate.now());
+    }
+
+    public EmprestimoLivro(EmprestimoLivroId id, Livro livro, Usuario usuario, LocalDate dataEmprestimo ) {
         this.id = id;
         this.livro = livro;
         this.usuario = usuario;
-        this.dataEmprestimo = LocalDate.now();
-        this.dataVencimento = LocalDate.now().plusDays(DIAS_DE_EMPRESTIMO);
+        this.dataEmprestimo = dataEmprestimo;
+        this.dataVencimento = dataEmprestimo.plusDays(DIAS_DE_EMPRESTIMO);
         this.status = status.ATIVO;
         this.quantidadeRenovacoes = 0;
         validar();
@@ -63,11 +68,10 @@ public class EmprestimoLivro
         return LocalDate.now().isAfter(this.dataVencimento) && status.ATIVO.equals(this.status);
     }
 
-    public long obterDiasAtrasado(){
-        if(!estaAtrasado()){
-            return 0;
-        }
-        return ChronoUnit.DAYS.between(this.dataEmprestimo, LocalDateTime.now());
+    public long obterDiasAtrasado() {
+        if (!estaAtrasado()) return 0;
+        LocalDate fim = (dataDevolucao != null) ? dataDevolucao : LocalDate.now();
+        return ChronoUnit.DAYS.between(dataVencimento, fim);   // não dataEmprestimo
     }
 
     public void renovar(){
@@ -87,7 +91,9 @@ public class EmprestimoLivro
         }
     }
 
-
+    public BigDecimal calcularValorMulta(){
+        return MULTA_DIARIA.multiply(BigDecimal.valueOf(obterDiasAtrasado()));
+    }
     public EmprestimoLivroId getId() {
         return id;
     }

@@ -3,16 +3,19 @@ package com.evandrossj.library.infraestructure.persistence;
 import com.evandrossj.library.domain.usuario.IUsuarioRepository;
 import com.evandrossj.library.domain.usuario.Usuario;
 import com.evandrossj.library.domain.usuario.UsuarioId;
+import org.springframework.stereotype.Repository;
 
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
+@Repository
 public class UsuarioRepositorySQL implements IUsuarioRepository {
 
-    private static final Map<String, Usuario> database = new HashMap<>();
+    private static final Map<String, Usuario> database = new ConcurrentHashMap<>();
 
     @Override
     public Optional<Usuario> encontrarUsuarioPeloId(UsuarioId id) {
