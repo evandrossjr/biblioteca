@@ -4,17 +4,14 @@ import com.evandrossj.library.domain.livro.ILivroRepository;
 import com.evandrossj.library.domain.livro.Livro;
 import com.evandrossj.library.domain.livro.LivroId;
 import org.springframework.stereotype.Repository;
-import tools.jackson.databind.ser.impl.UnknownSerializer;
 
-import java.awt.print.Book;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Repository
-public class LivroRepositorySQL implements ILivroRepository {
+public class LivroRepositoryMemory implements ILivroRepository {
 
     private static final Map<String, Livro> database = new ConcurrentHashMap<>();
 

@@ -3,7 +3,6 @@ package com.evandrossj.library.infraestructure.persistence;
 import com.evandrossj.library.domain.emprestimoLivro.EmprestimoLivro;
 import com.evandrossj.library.domain.emprestimoLivro.EmprestimoLivroId;
 import com.evandrossj.library.domain.emprestimoLivro.IEmprestimoLivroRepository;
-import com.evandrossj.library.domain.usuario.Usuario;
 import com.evandrossj.library.domain.usuario.UsuarioId;
 import org.springframework.stereotype.Repository;
 
@@ -11,7 +10,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 @Repository
-public class EmprestimoLivroRepositorySQL implements IEmprestimoLivroRepository{
+public class EmprestimoLivroRepositoryMemory implements IEmprestimoLivroRepository{
 
     private static final Map<String, EmprestimoLivro> database = new ConcurrentHashMap<>();
 
